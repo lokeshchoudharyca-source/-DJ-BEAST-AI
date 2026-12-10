@@ -19,8 +19,7 @@ jobs:
 
       - name: Extract Android project
         run: |
-          unzip DJ_BEAST_AI_PHONE_BUILD_v0.6_SCROLL_FIX.zip
-          test -d DJ_BEAST_AI_v06
+          unzip DJ_BEAST_AI_PHONE_BUILD_v0.6_SCROLL_FIX2.zip
 
       - name: Set up Java
         uses: actions/setup-java@v4

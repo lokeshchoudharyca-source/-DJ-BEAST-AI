@@ -35,7 +35,15 @@ jobs:
 
       - name: Build APK
         working-directory: DJ_BEAST_AI_v06
-        run: gradle --no-daemon assembleDebug
+        
+        run: |
+          for attempt in 1 2 3; do
+            gradle --no-daemon assembleDebug && exit 0
+            echo "Build failed. Retrying in 60 seconds..."
+            sleep 60
+          done
+          exit 1
+          
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
